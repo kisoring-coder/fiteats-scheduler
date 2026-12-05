@@ -1,0 +1,4 @@
+file 'avA_fit.mp4'
+file 'segB.mp4'
+file 'midC.mp4'
+file 'segD.mp4'
