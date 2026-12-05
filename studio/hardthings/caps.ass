@@ -1,0 +1,39 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Anton,88,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,1,0,1,7,4,2,80,80,420,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:00.91,Cap,,0,0,0,,EVERYONE WANTS TO
+Dialogue: 0,0:00:00.94,0:00:01.82,Cap,,0,0,0,,BE HEALTHY.
+Dialogue: 0,0:00:02.04,0:00:02.77,Cap,,0,0,0,,NOBODY WANTS TO
+Dialogue: 0,0:00:02.80,0:00:03.98,Cap,,0,0,0,,DO HARD THINGS.
+Dialogue: 0,0:00:04.20,0:00:05.14,Cap,,0,0,0,,CUT OUT SUGAR?
+Dialogue: 0,0:00:05.26,0:00:06.06,Cap,,0,0,0,,TOO HARD.
+Dialogue: 0,0:00:06.20,0:00:07.24,Cap,,0,0,0,,FIX YOUR DIET?
+Dialogue: 0,0:00:07.30,0:00:08.40,Cap,,0,0,0,,TOO EXTREME.
+Dialogue: 0,0:00:08.66,0:00:09.83,Cap,,0,0,0,,STAY DISCIPLINED EVERY
+Dialogue: 0,0:00:09.86,0:00:10.72,Cap,,0,0,0,,SINGLE DAY?
+Dialogue: 0,0:00:10.92,0:00:12.20,Cap,,0,0,0,,TOO INCONVENIENT.
+Dialogue: 0,0:00:12.44,0:00:14.04,Cap,,0,0,0,,HEALTH ISN'T COMPLICATED.
+Dialogue: 0,0:00:14.10,0:00:15.64,Cap,,0,0,0,,IT'S JUST UNCOMFORTABLE.
+Dialogue: 0,0:00:15.86,0:00:16.57,Cap,,0,0,0,,MOST OF THE TIME
+Dialogue: 0,0:00:16.60,0:00:17.73,Cap,,0,0,0,,WE EAT UNHEALTHY BECAUSE
+Dialogue: 0,0:00:17.76,0:00:19.01,Cap,,0,0,0,,IT'S CONVENIENT AND
+Dialogue: 0,0:00:19.04,0:00:20.26,Cap,,0,0,0,,BECAUSE IT'S AVAILABLE.
+Dialogue: 0,0:00:20.54,0:00:21.65,Cap,,0,0,0,,SO WE MADE BEING
+Dialogue: 0,0:00:21.68,0:00:23.32,Cap,,0,0,0,,HEALTHY CONVENIENT AGAIN.
+Dialogue: 0,0:00:23.50,0:00:24.87,Cap,,0,0,0,,HOMEMADE HEALTHY MEALS ON
+Dialogue: 0,0:00:24.90,0:00:26.67,Cap,,0,0,0,,A MONTHLY SUBSCRIPTION DELIVERED
+Dialogue: 0,0:00:26.70,0:00:27.83,Cap,,0,0,0,,EVERY DAY SO YOU
+Dialogue: 0,0:00:27.86,0:00:28.45,Cap,,0,0,0,,DON'T HAVE TO MAKE
+Dialogue: 0,0:00:28.48,0:00:30.10,Cap,,0,0,0,,THE UNHEALTHY CHOICE ANYMORE.
+Dialogue: 0,0:00:30.30,0:00:30.89,Cap,,0,0,0,,MESSAGE US ON
+Dialogue: 0,0:00:30.92,0:00:32.08,Cap,,0,0,0,,WHATSAPP TO START.
