@@ -1,0 +1,2 @@
+file '/home/claude/fiteats-scheduler/studio/newyear/hook.mp4'
+file '/home/claude/fiteats-scheduler/studio/newyear/graphics.mp4'

@@ -1,0 +1,39 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Anton,84,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,1,0,1,7,4,2,80,80,400,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.14,0:00:01.95,Cap,,0,0,0,,2027 IS ALMOST HERE.
+Dialogue: 0,0:00:01.98,0:00:02.53,Cap,,0,0,0,,STILL PLANNING TO
+Dialogue: 0,0:00:02.56,0:00:03.25,Cap,,0,0,0,,LOSE WEIGHT?
+Dialogue: 0,0:00:03.28,0:00:04.27,Cap,,0,0,0,,STILL PROMISING YOURSELF TO
+Dialogue: 0,0:00:04.30,0:00:05.32,Cap,,0,0,0,,GET FIT THIS YEAR?
+Dialogue: 0,0:00:05.58,0:00:06.51,Cap,,0,0,0,,YOUR FITNESS JOURNEY
+Dialogue: 0,0:00:06.54,0:00:07.37,Cap,,0,0,0,,DOESN'T FAIL BECAUSE
+Dialogue: 0,0:00:07.40,0:00:08.54,Cap,,0,0,0,,YOU LACK MOTIVATION.
+Dialogue: 0,0:00:08.60,0:00:09.79,Cap,,0,0,0,,SOMETIMES IT'S BECAUSE YOU
+Dialogue: 0,0:00:09.82,0:00:10.33,Cap,,0,0,0,,DON'T HAVE THE TIME
+Dialogue: 0,0:00:10.36,0:00:11.16,Cap,,0,0,0,,TO EAT RIGHT.
+Dialogue: 0,0:00:11.34,0:00:12.34,Cap,,0,0,0,,MEET FITEATS
+Dialogue: 0,0:00:12.48,0:00:14.41,Cap,,0,0,0,,DELICIOUS NUTRITIOUS HIGH PROTEIN
+Dialogue: 0,0:00:14.44,0:00:15.66,Cap,,0,0,0,,AND WEIGHT LOSS MEALS
+Dialogue: 0,0:00:15.78,0:00:16.95,Cap,,0,0,0,,FRESHLY PREPARED AND DELIVERED
+Dialogue: 0,0:00:16.98,0:00:18.12,Cap,,0,0,0,,RIGHT TO YOUR DOORSTEP.
+Dialogue: 0,0:00:18.18,0:00:18.87,Cap,,0,0,0,,STOP WORRYING ABOUT
+Dialogue: 0,0:00:18.90,0:00:19.64,Cap,,0,0,0,,WHAT TO EAT.
+Dialogue: 0,0:00:19.68,0:00:20.88,Cap,,0,0,0,,FOCUS ON YOUR FITNESS.
+Dialogue: 0,0:00:21.00,0:00:21.91,Cap,,0,0,0,,LET FITEATS TAKE CARE
+Dialogue: 0,0:00:21.94,0:00:22.78,Cap,,0,0,0,,OF YOUR MEALS.
+Dialogue: 0,0:00:22.86,0:00:24.07,Cap,,0,0,0,,MAKE 2027 YOUR
+Dialogue: 0,0:00:24.10,0:00:25.32,Cap,,0,0,0,,HEALTHIEST YEAR YET.
+Dialogue: 0,0:00:25.38,0:00:26.91,Cap,,0,0,0,,SUBSCRIBE TO FITEATS TODAY.
+Dialogue: 0,0:00:26.94,0:00:28.33,Cap,,0,0,0,,HEALTHY FOOD DELIVERED TO
+Dialogue: 0,0:00:28.36,0:00:29.66,Cap,,0,0,0,,YOUR DOORSTEP IN CHENNAI.
