@@ -7,7 +7,7 @@ posted/ (or failed/ with the error).
 A post is a folder in queue/ containing:
   post.json    {"time": "2026-11-21 19:45", "type": "reel" | "image" | "carousel"}
   caption.txt  the caption (hashtags included)
-  reel:        video.mp4 (+ optional cover.jpg)
+  reel:        video.mp4 (+ optional cover.jpg), or "video_url" in post.json
   image:       image.jpg
   carousel:    1.jpg, 2.jpg, ... (2 to 10 images)
 
@@ -65,7 +65,10 @@ def wait_ready(cid, label):
 
 
 def make_reel(folder, caption):
-    p = {"media_type": "REELS", "video_url": raw_url(folder, "video.mp4"), "caption": caption, "share_to_feed": "true"}
+    # post.json may give "video_url" (a public link) instead of a video.mp4 in the folder
+    meta = json.load(open(os.path.join(folder, "post.json")))
+    video = meta.get("video_url") or raw_url(folder, "video.mp4")
+    p = {"media_type": "REELS", "video_url": video, "caption": caption, "share_to_feed": "true"}
     if os.path.exists(os.path.join(folder, "cover.jpg")):
         p["cover_url"] = raw_url(folder, "cover.jpg")
     cid = call("POST", f"{API}/{ME}/media", p)["id"]
