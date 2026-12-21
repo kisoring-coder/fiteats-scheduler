@@ -8,6 +8,9 @@ A post is a folder in queue/ containing:
   post.json    {"time": "2026-11-21 19:45", "type": "reel" | "image" | "carousel"}
   caption.txt  the caption (hashtags included)
   reel:        video.mp4 (+ optional cover.jpg), or "video_url" in post.json
+               optional "trial": "SS_PERFORMANCE" or "MANUAL" in post.json posts it as a
+               trial reel (non-followers first). SS_PERFORMANCE shares it to followers
+               automatically if it does well; MANUAL waits for you to share it in the app.
   image:       image.jpg
   carousel:    1.jpg, 2.jpg, ... (2 to 10 images)
 
@@ -69,6 +72,13 @@ def make_reel(folder, caption):
     meta = json.load(open(os.path.join(folder, "post.json")))
     video = meta.get("video_url") or raw_url(folder, "video.mp4")
     p = {"media_type": "REELS", "video_url": video, "caption": caption, "share_to_feed": "true"}
+    trial = str(meta.get("trial") or "").strip().upper()
+    if trial:
+        if trial not in ("SS_PERFORMANCE", "MANUAL"):
+            raise RuntimeError(f'"trial" must be SS_PERFORMANCE or MANUAL, got {meta.get("trial")!r}')
+        # trial reels go to non-followers first, so they are not shared to the feed
+        p.pop("share_to_feed")
+        p["trial_params"] = json.dumps({"graduation_strategy": trial})
     if os.path.exists(os.path.join(folder, "cover.jpg")):
         p["cover_url"] = raw_url(folder, "cover.jpg")
     cid = call("POST", f"{API}/{ME}/media", p)["id"]
@@ -150,7 +160,11 @@ def main():
         try:
             mid, link = publish(folder)
             print(f"  done: {link}")
-            finish(folder, "posted", {"posted_at": datetime.now(IST).isoformat(), "media_id": mid, "permalink": link})
+            info = {"posted_at": datetime.now(IST).isoformat(), "media_id": mid, "permalink": link}
+            trial = json.load(open(os.path.join(folder, "post.json"))).get("trial")
+            if trial:
+                info["trial"] = trial
+            finish(folder, "posted", info)
         except Exception as e:
             failed += 1
             print(f"  FAILED: {e}")
