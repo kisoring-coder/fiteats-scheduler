@@ -33,7 +33,7 @@ ACCOUNTS = {
     "fiteats": {"handle": "fit_eats_25", "token_env": "IG_TOKEN", "id_env": "IG_USER_ID",
                 "default_id": "17841449209573024"},
     "dietfooddelivery": {"handle": "dietfooddelivery.in", "token_env": "IG_TOKEN_DFD", "id_env": "IG_USER_ID_DFD",
-                         "default_id": "", "verify": True},
+                         "default_id": "17841423426024318", "verify": True},
 }
 DEFAULT_ACCOUNT = "fiteats"
 

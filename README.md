@@ -49,7 +49,7 @@ The same Meta app posts for both accounts. Each account has its own token secret
 2. In the Instagram app, switched to **dietfooddelivery.in**: **Settings → Website permissions → Apps and websites → Tester invites → Accept**.
 3. Back in the Meta app: **Use cases → Manage messaging & content on Instagram → Customize → API setup with Instagram login → Generate access tokens → Add account** → log in as `dietfooddelivery.in` → **Allow** (keep "content publish" ticked).
 4. Click **Generate token** next to dietfooddelivery.in → copy it.
-5. This repo → **Settings → Secrets and variables → Actions → New repository secret** → Name `IG_TOKEN_DFD`, Value: that token. (Only if the token starts with EAA, also add `IG_USER_ID_DFD` with the account's Instagram id.)
+5. This repo → **Settings → Secrets and variables → Actions → New repository secret** → Name `IG_TOKEN_DFD`, Value: that token. (The account id 17841423426024318 is built in, so no id secret is needed.)
 6. **Actions → Publish due posts → Run workflow → mode check**. The log should say `dietfooddelivery: connected to Instagram: ... dietfooddelivery.in`.
 
 The weekly refresh job renews `IG_TOKEN_DFD` too, using the same `GH_PAT`.
