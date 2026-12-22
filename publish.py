@@ -188,14 +188,6 @@ def check():
         lim = call("GET", f"{API}/{ME}/content_publishing_limit", {"fields": "quota_usage,config"})
         print(f"{name}: connected to Instagram:", me)
         print(f"{name}: publishing usage (last 24h):", lim)
-        if not TOKEN.startswith("IG"):
-            try:
-                dbg = call("GET", "https://graph.facebook.com/v21.0/debug_token", {"input_token": TOKEN}).get("data", {})
-                exp = dbg.get("data_access_expires_at"), dbg.get("expires_at")
-                when = "never" if not dbg.get("expires_at") else datetime.fromtimestamp(dbg["expires_at"], IST).strftime("%d %b %Y")
-                print(f"{name}: token type {dbg.get('type')}, expires {when}")
-            except Exception as e:
-                print(f"{name}: couldn't read token expiry ({e})")
         if me.get("username") and me["username"].lower() != acc["handle"]:
             sys.exit(f"{name}: token belongs to @{me['username']}, expected @{acc['handle']}")
     if not tested:
