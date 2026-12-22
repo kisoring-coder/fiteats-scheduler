@@ -1,4 +1,4 @@
-"""FitEats Instagram scheduler.
+"""FitEats / DietFoodDelivery.in Instagram scheduler.
 
 Runs inside GitHub Actions. Every run it looks in queue/ for posts whose time
 (Indian time) has arrived, publishes them to Instagram, and moves each folder to
@@ -6,6 +6,7 @@ posted/ (or failed/ with the error).
 
 A post is a folder in queue/ containing:
   post.json    {"time": "2026-11-21 19:45", "type": "reel" | "image" | "carousel"}
+               optional "account": "fiteats" (default) or "dietfooddelivery"
   caption.txt  the caption (hashtags included)
   reel:        video.mp4 (+ optional cover.jpg), or "video_url" in post.json
                optional "trial": "SS_PERFORMANCE" or "MANUAL" in post.json posts it as a
@@ -21,16 +22,55 @@ import json, os, shutil, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 IST = timezone(timedelta(hours=5, minutes=30))
-TOKEN = os.environ.get("IG_TOKEN", "").strip()
 REPO = os.environ.get("GITHUB_REPOSITORY", "")
 BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
-# Instagram-login tokens start with "IG" and use graph.instagram.com with /me.
-# System-user / Facebook-login tokens (usually "EAA") use graph.facebook.com with the IG account id.
-IG_USER_ID = os.environ.get("IG_USER_ID", "").strip() or "17841449209573024"  # @fit_eats_25
-if TOKEN.startswith("IG"):
-    API, ME = "https://graph.instagram.com/v21.0", "me"
-else:
-    API, ME = "https://graph.facebook.com/v21.0", IG_USER_ID
+
+# Accounts this scheduler can post to. A post picks one with "account" in post.json;
+# with no "account" it goes to FitEats, so older posts keep working unchanged.
+#   token_env:  GitHub secret holding that account's Instagram token
+#   id_env:     optional secret with the Instagram user id (only needed for EAA tokens)
+ACCOUNTS = {
+    "fiteats": {"handle": "fit_eats_25", "token_env": "IG_TOKEN", "id_env": "IG_USER_ID",
+                "default_id": "17841449209573024"},
+    "dietfooddelivery": {"handle": "dietfooddelivery.in", "token_env": "IG_TOKEN_DFD", "id_env": "IG_USER_ID_DFD",
+                         "default_id": "", "verify": True},
+}
+DEFAULT_ACCOUNT = "fiteats"
+
+# Set by use_account() before each post.
+TOKEN, API, ME = "", "", ""
+
+
+def use_account(name):
+    """Point the API calls at one account. Returns that account's settings."""
+    global TOKEN, API, ME
+    name = (name or DEFAULT_ACCOUNT).strip().lower()
+    if name not in ACCOUNTS:
+        raise RuntimeError(f'unknown "account" {name!r}; use one of: {", ".join(ACCOUNTS)}')
+    acc = ACCOUNTS[name]
+    TOKEN = os.environ.get(acc["token_env"], "").strip()
+    if not TOKEN:
+        raise RuntimeError(f'{acc["token_env"]} secret is missing, so @{acc["handle"]} can\'t post. See README.')
+    # Instagram-login tokens start with "IG" and use graph.instagram.com with /me.
+    # System-user / Facebook-login tokens (usually "EAA") use graph.facebook.com with the IG account id.
+    if TOKEN.startswith("IG"):
+        API, ME = "https://graph.instagram.com/v21.0", "me"
+    else:
+        ig_id = os.environ.get(acc["id_env"], "").strip() or acc["default_id"]
+        if not ig_id:
+            raise RuntimeError(f'{acc["id_env"]} secret is needed with a non-IG token for @{acc["handle"]}')
+        API, ME = "https://graph.facebook.com/v21.0", ig_id
+    if acc.get("verify"):
+        # make sure the token really is this account, so a reel never lands on the wrong one
+        who = call("GET", f"{API}/{ME}", {"fields": "username"}).get("username", "")
+        if who.lower() != acc["handle"]:
+            raise RuntimeError(f'{acc["token_env"]} belongs to @{who}, not @{acc["handle"]}; nothing posted')
+    return name, acc
+
+
+def account_of(folder):
+    meta = json.load(open(os.path.join(folder, "post.json")))
+    return meta.get("account") or DEFAULT_ACCOUNT
 
 
 def call(method, url, params=None, data=None, headers=None):
@@ -135,14 +175,28 @@ def finish(folder, dest, info):
     json.dump(info, open(os.path.join(target, "result.json"), "w"), indent=2)
 
 
-def main():
-    if not TOKEN:
-        sys.exit("IG_TOKEN secret is missing. See README step 3.")
-    if len(sys.argv) > 1 and sys.argv[1] == "check":
+def check():
+    """Test every account that has a token. Publishes nothing."""
+    tested = 0
+    for name, acc in ACCOUNTS.items():
+        if not os.environ.get(acc["token_env"], "").strip():
+            print(f"{name}: no {acc['token_env']} secret yet, skipped")
+            continue
+        tested += 1
+        use_account(name)
         me = call("GET", f"{API}/{ME}", {"fields": "username" if ME != "me" else "user_id,username,account_type"})
         lim = call("GET", f"{API}/{ME}/content_publishing_limit", {"fields": "quota_usage,config"})
-        print("Connected to Instagram:", me)
-        print("Publishing usage (last 24h):", lim)
+        print(f"{name}: connected to Instagram:", me)
+        print(f"{name}: publishing usage (last 24h):", lim)
+        if me.get("username") and me["username"].lower() != acc["handle"]:
+            sys.exit(f"{name}: token belongs to @{me['username']}, expected @{acc['handle']}")
+    if not tested:
+        sys.exit("No Instagram token secrets found. See README step 3.")
+
+
+def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "check":
+        check()
         return
     now = datetime.now(IST)
     for d in ("queue", "posted", "failed"):
@@ -152,15 +206,18 @@ def main():
     for folder in queue:
         try:
             when = due_time(folder)
+            account = account_of(folder)
         except Exception as e:
             print(f"SKIP {folder}: bad post.json ({e})"); continue
         if when > now:
-            print(f"WAIT {folder}: due {when:%d %b %H:%M} IST"); continue
-        print(f"POST {folder} (due {when:%d %b %H:%M} IST)")
+            print(f"WAIT {folder}: due {when:%d %b %H:%M} IST ({account})"); continue
+        print(f"POST {folder} (due {when:%d %b %H:%M} IST) to {account}")
         try:
+            name, acc = use_account(account)
             mid, link = publish(folder)
             print(f"  done: {link}")
-            info = {"posted_at": datetime.now(IST).isoformat(), "media_id": mid, "permalink": link}
+            info = {"posted_at": datetime.now(IST).isoformat(), "account": acc["handle"],
+                    "media_id": mid, "permalink": link}
             trial = json.load(open(os.path.join(folder, "post.json"))).get("trial")
             if trial:
                 info["trial"] = trial
@@ -168,7 +225,8 @@ def main():
         except Exception as e:
             failed += 1
             print(f"  FAILED: {e}")
-            finish(folder, "failed", {"failed_at": datetime.now(IST).isoformat(), "error": str(e)})
+            finish(folder, "failed", {"failed_at": datetime.now(IST).isoformat(), "account": account,
+                                      "error": str(e)})
     if failed:
         sys.exit(f"{failed} post(s) failed - see the failed/ folder")
 

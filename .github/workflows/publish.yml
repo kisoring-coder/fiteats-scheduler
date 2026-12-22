@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "publish = post anything due now, check = only test the Instagram connection"
+        description: "publish = post anything due now, check = only test the Instagram connection of every account"
         default: publish
         type: choice
         options: [publish, check]
@@ -27,6 +27,8 @@ jobs:
       - name: Publish
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_TOKEN_DFD: ${{ secrets.IG_TOKEN_DFD }}
+          IG_USER_ID_DFD: ${{ secrets.IG_USER_ID_DFD }}
         run: |
           if [ "${{ github.event.inputs.mode }}" = "check" ]; then
             python publish.py check

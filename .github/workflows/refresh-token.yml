@@ -1,6 +1,6 @@
 name: Refresh Instagram token
 
-# Instagram tokens last 60 days. This renews it every Monday so it never expires.
+# Instagram tokens last 60 days. This renews each account's token every Monday so it never expires.
 on:
   schedule:
     - cron: "17 3 * * 1"
@@ -9,17 +9,26 @@ on:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - account: fiteats
+            secret: IG_TOKEN
+          - account: dietfooddelivery
+            secret: IG_TOKEN_DFD
     steps:
-      - name: Renew token and save it back to the repo secret
+      - name: Renew ${{ matrix.account }} token and save it back to the repo secret
         env:
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_TOKEN: ${{ secrets[matrix.secret] }}
           GH_TOKEN: ${{ secrets.GH_PAT }}
         run: |
           set -e
+          if [ -z "$IG_TOKEN" ]; then echo "No ${{ matrix.secret }} secret yet - nothing to renew."; exit 0; fi
           case "$IG_TOKEN" in IG*) ;; *) echo "System-user token never expires - nothing to renew."; exit 0;; esac
           resp=$(curl -sS "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${IG_TOKEN}")
           new=$(echo "$resp" | python3 -c "import sys,json; print(json.load(sys.stdin).get('access_token',''))")
           if [ -z "$new" ]; then echo "Refresh failed: $(echo "$resp" | head -c 300)"; exit 1; fi
           echo "::add-mask::$new"
-          gh secret set IG_TOKEN --repo "${{ github.repository }}" --body "$new"
-          echo "Token renewed for another 60 days."
+          gh secret set ${{ matrix.secret }} --repo "${{ github.repository }}" --body "$new"
+          echo "${{ matrix.account }} token renewed for another 60 days."
